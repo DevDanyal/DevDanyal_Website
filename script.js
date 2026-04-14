@@ -72,7 +72,7 @@ const observer = new IntersectionObserver((entries) => {
 }, observerOptions);
 
 // Add animation class to elements
-document.querySelectorAll('.project-card, .stat-card, .contact-card').forEach(el => {
+document.querySelectorAll('.project-card, .stat-card, .contact-card, .blog-card').forEach(el => {
     el.classList.add('animate-on-scroll');
     observer.observe(el);
 });
@@ -141,4 +141,30 @@ document.querySelectorAll('.project-card').forEach((card, index) => {
 // Add stagger delay to stat cards
 document.querySelectorAll('.stat-card').forEach((card, index) => {
     card.style.transitionDelay = `${index * 0.15}s`;
+});
+
+// Add stagger delay to blog cards
+document.querySelectorAll('.blog-card').forEach((card, index) => {
+    card.style.transitionDelay = `${index * 0.1}s`;
+});
+
+// Blog card hover effect
+document.querySelectorAll('.blog-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = (y - centerY) / 25;
+        const rotateY = (centerX - x) / 25;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+    });
 });
